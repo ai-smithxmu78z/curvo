@@ -108,7 +108,7 @@ fn setup(
                 alpha_mode: AlphaMode::Blend,
                 ..Default::default()
             }),
-            // visibility: Visibility::Hidden,
+            visibility: Visibility::Hidden,
             ..Default::default()
         })
         .insert(Name::new("lofted"));
@@ -119,7 +119,7 @@ fn setup(
     } else {
         lofted.u_knots_domain()
     };
-    let div = 32;
+    let div = 64;
     for i in 0..div {
         let u = min + (max - min) * i as f64 / (div - 1) as f64;
         // println!("u:{}, min:{}, max:{}", u, min, max);
@@ -127,15 +127,25 @@ fn setup(
         match iso {
             Ok(curve) => {
                 let samples = curve.tessellate(Some(1e-8));
-                let line_vertices = samples
+                let line_vertices: Vec<_> = samples
                     .iter()
                     .map(|p| p.cast::<f32>())
                     .map(|p| p.into())
                     .collect();
+                let n = line_vertices.len();
                 let line = Mesh::new(PrimitiveTopology::LineStrip, default())
                     .with_inserted_attribute(
                         Mesh::ATTRIBUTE_POSITION,
                         VertexAttributeValues::Float32x3(line_vertices),
+                    )
+                    .with_inserted_attribute(
+                        Mesh::ATTRIBUTE_COLOR,
+                        VertexAttributeValues::Float32x4(
+                            (0..n)
+                                .map(|i| Color::hsl(((i as f32) / n as f32) * 300., 0.5, 0.5))
+                                .map(|c| c.rgba_to_vec4().into())
+                                .collect(),
+                        ),
                     );
                 commands
                     .spawn(MaterialMeshBundle {
