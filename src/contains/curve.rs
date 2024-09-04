@@ -12,14 +12,7 @@ use crate::{
     prelude::{BoundingBox, BoundingBoxTraversal, CurveIntersectionSolverOptions},
 };
 
-/// Trait for determining if a point is inside a curve.
-pub trait Contains<T: FloatingPoint, D: DimName>
-where
-    DefaultAllocator: Allocator<D>,
-{
-    type Option;
-    fn contains(&self, point: &OPoint<T, D>, option: Self::Option) -> anyhow::Result<bool>;
-}
+use super::Contains;
 
 impl<T: FloatingPoint + ArgminFloat> Contains<T, Const<2>> for NurbsCurve<T, Const<3>> {
     type Option = Option<CurveIntersectionSolverOptions<T>>;
