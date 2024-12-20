@@ -16,10 +16,10 @@ use crate::{
 
 use super::{
     CurveIntersection, CurveIntersectionBFGS, CurveIntersectionProblem,
-    CurveIntersectionSolverOptions, HasIntersection, Intersection,
+    CurveIntersectionSolverOptions, HasIntersection, Intersects,
 };
 
-impl<'a, T, D> Intersection<'a, &'a NurbsCurve<T, D>> for NurbsCurve<T, D>
+impl<'a, T, D> Intersects<'a, &'a NurbsCurve<T, D>> for NurbsCurve<T, D>
 where
     T: FloatingPoint + ArgminFloat,
     D: DimName + DimNameSub<U1>,
